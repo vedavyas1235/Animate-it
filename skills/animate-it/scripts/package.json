@@ -6,7 +6,6 @@
   "description": "Local Studio-Hybrid HTML-to-MP4 renderer for the animate-it agent skill",
   "dependencies": {
     "ffmpeg-static": "^5.2.0",
-    "puppeteer-core": "^24.16.0",
-    "tanstack_start_ts": "file:../../../../Animate it"
+    "puppeteer-core": "^24.16.0"
   }
 }

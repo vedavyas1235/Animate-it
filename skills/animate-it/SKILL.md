@@ -14,16 +14,13 @@ It uses **one single maximum-clarity pipeline**:
 
 ---
 
-## Step 1: Ensure Runtime Dependencies Are Installed (First Run Only)
+## Step 1: Verify Runtime Dependencies
 
-The renderer script lives in `scripts/render.mjs` next to this `SKILL.md`.
-Before running for the first time, check whether `scripts/node_modules` exists inside this skill directory. If it is missing, install dependencies once:
+The renderer script lives in `scripts/render.mjs` next to this `SKILL.md` and requires `puppeteer-core` and `ffmpeg-static` in `scripts/node_modules`.
+- Check whether `scripts/node_modules` exists inside this skill directory.
+- If it is missing, **do not silently fetch packages at runtime** — ask the user first before running the one-time lockfile dependency setup documented in `README.md` (`skills/animate-it/scripts`), or ask them to run it directly.
 
-```bash
-npm install --prefix "<path-to-this-skill-dir>/scripts"
-```
-
-*(Uses `puppeteer-core` with the user's already-installed Chrome or Edge browser — no extra Chromium download — plus `ffmpeg-static`.)*
+*(Uses `puppeteer-core` with the user's already-installed Chrome, Edge, Chromium, or Brave browser — no extra Chromium download — plus bundled `ffmpeg-static`.)*
 
 ---
 

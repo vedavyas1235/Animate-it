@@ -72,7 +72,7 @@ npx skills add vedavyas1235/Animate-it -g -y
 
 2. Install the lightweight runtime dependencies once (`puppeteer-core` + `ffmpeg-static`):
    ```bash
-   npm install --prefix ~/.claude/skills/animate-it/scripts
+   npm ci --prefix ~/.claude/skills/animate-it/scripts
    ```
 
 </details>
@@ -92,7 +92,7 @@ npx skills add vedavyas1235/Animate-it -g -y
 
 2. Install runtime dependencies once:
    ```bash
-   npm install --prefix ~/.gemini/config/skills/animate-it/scripts
+   npm ci --prefix ~/.gemini/config/skills/animate-it/scripts
    ```
 
 </details>
@@ -112,7 +112,7 @@ OpenCode discovers skills from both `~/.config/opencode/skills/` and the univers
 
 3. Install runtime dependencies once:
    ```bash
-   npm install --prefix ~/.config/opencode/skills/animate-it/scripts
+   npm ci --prefix ~/.config/opencode/skills/animate-it/scripts
    ```
 
 </details>
@@ -123,7 +123,7 @@ OpenCode discovers skills from both `~/.config/opencode/skills/` and the univers
 ```bash
 git clone https://github.com/vedavyas1235/Animate-it.git
 cd Animate-it
-npm install --prefix skills/animate-it/scripts
+npm ci --prefix skills/animate-it/scripts
 ```
 
 Then convert any HTML file directly from your terminal:
@@ -134,7 +134,7 @@ node skills/animate-it/scripts/render.mjs --input path/to/animation.html
 
 </details>
 
-> **Note:** When used via an AI agent (`/animate-it`), the agent also checks `scripts/node_modules` automatically and runs `npm install` on first launch if missing.
+> **Note:** When used via `/animate-it`, if `scripts/node_modules` is missing on first launch, the agent will prompt you before running the lockfile dependency setup.
 
 ---
 

@@ -8,6 +8,7 @@
  */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import { spawn, spawnSync } from 'node:child_process';
@@ -169,7 +170,7 @@ async function loadDependencies() {
     puppeteer = pptrMod.default || pptrMod;
   } catch {
     throw new Error(
-      `Missing dependency "puppeteer-core" in ${__dirname}.\nRun: npm install --prefix "${__dirname}"`
+      `Missing dependency "puppeteer-core" in ${__dirname}. Complete the one-time scripts setup in README.md first.`
     );
   }
 
@@ -190,19 +191,19 @@ function findChromeExecutable(customPath) {
     return customPath;
   }
 
-  const envCandidates = [process.env.CHROME_PATH, process.env.PUPPETEER_EXECUTABLE_PATH].filter(Boolean);
-  for (const c of envCandidates) {
-    if (fs.existsSync(c)) return c;
-  }
+  const winLocalAppData = process.platform === 'win32'
+    ? path.join(os.homedir(), 'AppData', 'Local')
+    : '';
 
   const candidates = process.platform === 'win32'
     ? [
         'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
         'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
-        path.join(process.env.LOCALAPPDATA || '', 'Google\\Chrome\\Application\\chrome.exe'),
+        path.join(winLocalAppData, 'Google\\Chrome\\Application\\chrome.exe'),
         'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
         'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
-        path.join(process.env.LOCALAPPDATA || '', 'BraveSoftware\\Brave-Browser\\Application\\brave.exe'),
+        path.join(winLocalAppData, 'Microsoft\\Edge\\Application\\msedge.exe'),
+        path.join(winLocalAppData, 'BraveSoftware\\Brave-Browser\\Application\\brave.exe'),
       ]
     : process.platform === 'darwin'
     ? [
@@ -244,7 +245,7 @@ function findFfmpegExecutable(ffmpegStaticPath) {
   const probe = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' });
   if (probe.status === 0) return 'ffmpeg';
   throw new Error(
-    `No FFmpeg binary found. Install dependencies with: npm install --prefix "${__dirname}"`
+    `No FFmpeg binary found in ${__dirname} or system PATH. Complete the one-time scripts setup in README.md or ensure ffmpeg is on PATH.`
   );
 }
 
